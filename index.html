@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Talks Event Schedule</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+            text-align: center;
+        }
+        .search-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .search-container input {
+            padding: 10px;
+            width: 70%;
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .talk-card {
+            background-color: #e9ecef;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .talk-card:hover {
+            background-color: #d9edf7;
+        }
+        .talk-card.break {
+            background-color: #f0f0f0;
+            cursor: default;
+        }
+        .talk-card h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .talk-card .speakers, .talk-card .category, .talk-card .time {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .talk-details {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            display: none; /* Hidden by default */
+        }
+        .talk-card.expanded .talk-details {
+            display: block;
+        }
+        .category-tag {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Technical Talks Event Schedule</h1>
+        <div class="search-container">
+            <input type="text" id="categorySearch" placeholder="Search by category...">
+        </div>
+        <div id="schedule">
+            <!-- Schedule will be rendered here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        
+        const scheduleData = [
+  {
+    "type": "talk",
+    "title": "Introduction to WebAssembly",
+    "speakers": [
+      "Alice Wonderland"
+    ],
+    "category": [
+      "Web Development",
+      "Performance"
+    ],
+    "duration": 60,
+    "description": "An overview of WebAssembly, its benefits, and how it's changing web development.",
+    "startTime": "10:00 AM",
+    "endTime": "11:00 AM"
+  },
+  {
+    "type": "break",
+    "name": "Transition",
+    "startTime": "11:00 AM",
+    "endTime": "11:10 AM"
+  },
+  {
+    "type": "talk",
+    "title": "Demystifying Microservices",
+    "speakers": [
+      "Bob The Builder",
+      "Charlie Chaplin"
+    ],
+    "category": [
+      "Backend",
+      "Architecture",
+      "Cloud"
+    ],
+    "duration": 60,
+    "description": "Understanding the patterns and pitfalls of designing and deploying microservices.",
+    "startTime": "11:10 AM",
+    "endTime": "12:10 PM"
+  },
+  {
+    "type": "break",
+    "name": "Transition",
+    "startTime": "12:10 PM",
+    "endTime": "12:20 PM"
+  },
+  {
+    "type": "talk",
+    "title": "State Management in React with XState",
+    "speakers": [
+      "Diana Prince"
+    ],
+    "category": [
+      "Frontend",
+      "React",
+      "State Management"
+    ],
+    "duration": 60,
+    "description": "Exploring state machines with XState for robust and predictable state management in React applications.",
+    "startTime": "12:20 PM",
+    "endTime": "01:20 PM"
+  },
+  {
+    "type": "break",
+    "name": "Transition",
+    "startTime": "01:20 PM",
+    "endTime": "01:30 PM"
+  },
+  {
+    "type": "break",
+    "name": "Lunch Break",
+    "startTime": "01:30 PM",
+    "endTime": "02:30 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Machine Learning with TensorFlow.js",
+    "speakers": [
+      "Eve Adams"
+    ],
+    "category": [
+      "AI/ML",
+      "JavaScript"
+    ],
+    "duration": 60,
+    "description": "Bringing machine learning directly to the browser using TensorFlow.js.",
+    "startTime": "02:30 PM",
+    "endTime": "03:30 PM"
+  },
+  {
+    "type": "break",
+    "name": "Transition",
+    "startTime": "03:30 PM",
+    "endTime": "03:40 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Secure Coding Practices for Node.js",
+    "speakers": [
+      "Frankenstein"
+    ],
+    "category": [
+      "Security",
+      "Node.js",
+      "Backend"
+    ],
+    "duration": 60,
+    "description": "Best practices and common vulnerabilities to avoid when writing Node.js applications.",
+    "startTime": "03:40 PM",
+    "endTime": "04:40 PM"
+  },
+  {
+    "type": "break",
+    "name": "Transition",
+    "startTime": "04:40 PM",
+    "endTime": "04:50 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Modern CSS Layouts: Grid and Flexbox",
+    "speakers": [
+      "Grace Hopper"
+    ],
+    "category": [
+      "Frontend",
+      "CSS",
+      "UI/UX"
+    ],
+    "duration": 60,
+    "description": "A deep dive into CSS Grid and Flexbox for creating powerful and responsive layouts.",
+    "startTime": "04:50 PM",
+    "endTime": "05:50 PM"
+  }
+];
+
+        function renderSchedule(data) {
+            const scheduleDiv = document.getElementById('schedule');
+            scheduleDiv.innerHTML = ''; // Clear previous schedule
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.classList.add('talk-card');
+
+                if (item.type === 'break') {
+                    card.classList.add('break');
+                    card.innerHTML = `
+                        <h3>${item.name}</h3>
+                        <p class="time">${item.startTime} - ${item.endTime}</p>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <h3>${item.title}</h3>
+                        <p class="time">${item.startTime} - ${item.endTime}</p>
+                        <p class="speakers"><strong>Speakers:</strong> ${item.speakers.join(', ')}</p>
+                        <p class="category">
+                            ${item.category.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                        </p>
+                        <div class="talk-details">
+                            <p><strong>Description:</strong> ${item.description}</p>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => {
+                        card.classList.toggle('expanded');
+                    });
+                }
+                scheduleDiv.appendChild(card);
+            });
+        }
+
+        renderSchedule(scheduleData);
+
+        document.getElementById('categorySearch').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const filteredSchedule = scheduleData.filter(item => {
+                if (item.type === 'break') return true; // Always show breaks
+                return item.category.some(cat => cat.toLowerCase().includes(searchTerm));
+            });
+            renderSchedule(filteredSchedule);
+        });
+
+    </script>
+</body>
+</html>
+
